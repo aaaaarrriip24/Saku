@@ -3,6 +3,10 @@ Saku adalah aplikasi web keuangan pribadi untuk mencatat pemasukan dan pengeluar
 
 [Lihat panduan instalasi, penggunaan, dan database](docs/PANDUAN.md)
 
+## Pengujian OCR
+
+[Laporan akurasi nominal 13 Desember 2026](docs/hasil-ocr.md) · [Data agregat CSV](docs/hasil-ocr.csv)
+
 ## Peta kode
 
 Jalankan perintah dari folder utama Saku. Gunakan Node.js 22.13 atau lebih baru dan jalankan `npm ci` pada instalasi pertama. Setelah mengedit sumber, jalankan `npm run build`. Buka `Buka.cmd` di Windows atau jalankan `npm start` untuk akses lokal.

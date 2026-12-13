@@ -13,3 +13,4 @@
 !report-template.xlsx
 !Saku-Contoh.xlsx
 .env*
+!docs/hasil-ocr.csv
