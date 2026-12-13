@@ -1,0 +1,278 @@
+{
+  "amountdue": [
+    "total_price",
+    6
+  ],
+  "bayar": [
+    "cashprice",
+    10
+  ],
+  "bca": [
+    "creditcardprice",
+    3
+  ],
+  "bcacard": [
+    "creditcardprice",
+    5
+  ],
+  "bcadb": [
+    "creditcardprice",
+    2
+  ],
+  "card": [
+    "creditcardprice",
+    16
+  ],
+  "cash": [
+    "cashprice",
+    351
+  ],
+  "cashchange": [
+    "changeprice",
+    4
+  ],
+  "cashidr": [
+    "cashprice",
+    28
+  ],
+  "cashtendered": [
+    "cashprice",
+    28
+  ],
+  "cg": [
+    "changeprice",
+    13
+  ],
+  "change": [
+    "changeprice",
+    269
+  ],
+  "changed": [
+    "changeprice",
+    43
+  ],
+  "changedue": [
+    "changeprice",
+    42
+  ],
+  "changing": [
+    "changeprice",
+    2
+  ],
+  "creditcard": [
+    "creditcardprice",
+    2
+  ],
+  "customerchange": [
+    "changeprice",
+    4
+  ],
+  "customerpaidcash": [
+    "cashprice",
+    4
+  ],
+  "debetcard": [
+    "creditcardprice",
+    8
+  ],
+  "debit": [
+    "creditcardprice",
+    9
+  ],
+  "debitbca": [
+    "creditcardprice",
+    11
+  ],
+  "debitcard": [
+    "creditcardprice",
+    8
+  ],
+  "dineintotal": [
+    "total_price",
+    8
+  ],
+  "du": [
+    "total_price",
+    8
+  ],
+  "due": [
+    "total_price",
+    19
+  ],
+  "edc": [
+    "creditcardprice",
+    2
+  ],
+  "emoney": [
+    "emoneyprice",
+    2
+  ],
+  "flazz": [
+    "emoneyprice",
+    4
+  ],
+  "gopay": [
+    "emoneyprice",
+    13
+  ],
+  "gopaystaticqr": [
+    "emoneyprice",
+    5
+  ],
+  "grandtotal": [
+    "total_price",
+    102
+  ],
+  "items": [
+    "menuqty_cnt",
+    53
+  ],
+  "itemspurchased": [
+    "menuqty_cnt",
+    2
+  ],
+  "jumlah": [
+    "total_price",
+    2
+  ],
+  "jumlahitem": [
+    "menuqty_cnt",
+    9
+  ],
+  "kartu": [
+    "creditcardprice",
+    2
+  ],
+  "kembali": [
+    "changeprice",
+    69
+  ],
+  "kembalian": [
+    "changeprice",
+    40
+  ],
+  "kupon": [
+    "total_etc",
+    2
+  ],
+  "mandiri": [
+    "creditcardprice",
+    3
+  ],
+  "master": [
+    "creditcardprice",
+    5
+  ],
+  "megaofflineeft": [
+    "creditcardprice",
+    2
+  ],
+  "no": [
+    "menuqty_cnt",
+    2
+  ],
+  "nontunai": [
+    "creditcardprice",
+    3
+  ],
+  "nooflines": [
+    "menutype_cnt",
+    2
+  ],
+  "ovo": [
+    "emoneyprice",
+    3
+  ],
+  "paycash": [
+    "cashprice",
+    16
+  ],
+  "qt": [
+    "menuqty_cnt",
+    3
+  ],
+  "qty": [
+    "menuqty_cnt",
+    10
+  ],
+  "qtys": [
+    "menuqty_cnt",
+    2
+  ],
+  "takeawaytotal": [
+    "total_price",
+    2
+  ],
+  "tcash": [
+    "emoneyprice",
+    7
+  ],
+  "tcashdisc": [
+    "total_etc",
+    2
+  ],
+  "tendered": [
+    "cashprice",
+    7
+  ],
+  "tl": [
+    "total_price",
+    23
+  ],
+  "total": [
+    "total_price",
+    547
+  ],
+  "totalamount": [
+    "total_price",
+    2
+  ],
+  "totalbelanja": [
+    "total_price",
+    7
+  ],
+  "totalgrand": [
+    "total_price",
+    2
+  ],
+  "totalhero": [
+    "total_price",
+    2
+  ],
+  "totalitems": [
+    "menuqty_cnt",
+    6
+  ],
+  "totalqty": [
+    "menuqty_cnt",
+    17
+  ],
+  "totalqtypcs": [
+    "menuqty_cnt",
+    6
+  ],
+  "totalsales": [
+    "total_price",
+    9
+  ],
+  "tunai": [
+    "cashprice",
+    60
+  ],
+  "uangkembali": [
+    "changeprice",
+    4
+  ],
+  "visa": [
+    "creditcardprice",
+    3
+  ],
+  "vmbbca": [
+    "creditcardprice",
+    3
+  ],
+  "voucherpayment": [
+    "total_etc",
+    2
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "saku",
+  "version": "1.0.0",
+  "description": "Saku adalah aplikasi web keuangan pribadi untuk mencatat pemasukan dan pengeluaran secara manual, memindai struk dan bukti transfer dengan OCR, serta mengimpor mutasi bank. Pantau arus kas lewat grafik bulanan dan ekspor laporan ke Excel atau CSV. Data tersimpan lokal di browser.",
+  "main": "server.cjs",
+  "scripts": {
+    "test": "node tests/database.cjs",
+    "build": "node build-ui.cjs",
+    "start": "node server.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "fflate": "^0.8.4",
+    "lucide": "^1.91.0",
+    "papaparse": "^5.7.1",
+    "playwright": "^1.66.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

@@ -1,0 +1,31 @@
+﻿const {chromium}=require('playwright'),assert=require('node:assert/strict')
+;(async()=>{
+const b=await chromium.launch({channel:'msedge'})
+try{
+const p=await b.newPage({viewport:{width:390,height:844}})
+p.setDefaultTimeout(5000)
+p.on('pageerror',e=>console.log(e.message))
+await p.goto('http://192.168.1.6:4173/')
+await p.waitForSelector('.empty')
+await p.fill('#month','2026-12')
+for(const [name,date,price] of [['Desember','2026-12-05','24000'],['SKY LOUNGE','2026-11-15','118000'],['Indomaret','2026-11-29','49900']]){
+await p.click('.actions button')
+for(const [field,value] of Object.entries({name,date,amount:price}))await p.fill('[name='+field+']',value)
+await p.click('#entry button.primary')
+await p.locator('.row').filter({hasText:name}).waitFor()
+}
+assert.equal(await p.inputValue('#month'),'2026-12')
+assert.equal(await p.innerText('#expense'),'Rp24.000')
+assert.equal(await p.locator('.row').count(),3)
+await p.reload()
+await p.waitForSelector('.row:nth-child(3)')
+await p.fill('#month','2026-11')
+await p.click('#scopeMonth')
+assert.equal(await p.innerText('#expense'),'Rp167.900')
+assert.equal(await p.locator('.row').count(),2)
+await p.fill('#search','sky')
+await p.click('#scopeAll')
+assert.equal(await p.locator('.row').count(),3)
+console.log(await p.innerText('#visibleCount'))
+}finally{await b.close()}
+})()

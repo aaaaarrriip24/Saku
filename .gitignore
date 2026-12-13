@@ -1,0 +1,15 @@
+﻿node_modules/
+*.csv
+!contoh.csv
+*.jpg
+*.png
+*.pdf
+*.jpeg
+*.webp
+*.sqlite*
+*.db
+*.db-*
+*.xlsx
+!report-template.xlsx
+!Saku-Contoh.xlsx
+.env*
