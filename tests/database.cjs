@@ -43,7 +43,7 @@ sql.close()
  await p.click('#del')
  await p.waitForFunction(()=>rows.length===1)
  assert.equal(await p.evaluate(()=>new Promise(resolve=>{const r=db.transaction('receipts').objectStore('receipts').count();r.onsuccess=()=>resolve(r.result)})),0)
- await p.goto(require('url').pathToFileURL(require('path').resolve('Saku-Demo.html')).href)
+ await p.goto(require('url').pathToFileURL(require('path').resolve('dist/Saku-Demo.html')).href)
  await p.waitForFunction(()=>rows.length===8)
  console.log('Migration, attachment, edit, reload, delete and demo OK')
  }finally{await b.close()}

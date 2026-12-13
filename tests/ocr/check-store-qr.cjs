@@ -1,7 +1,7 @@
 ﻿const {chromium}=require('playwright');
 (async()=>{
 const b=await chromium.launch({channel:'msedge'}),p=await b.newPage()
-await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('Saku-Demo.html')).href)
+await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('dist/Saku-Demo.html')).href)
 await p.setInputFiles('#photo',require('path').resolve(process.env.USERPROFILE,'Downloads/WhatsApp Image 2026-12-13 at 11.10.43.jpeg'))
 const assert=require('node:assert/strict')
 await p.waitForSelector('#entry')

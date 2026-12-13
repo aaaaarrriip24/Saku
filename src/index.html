@@ -1,0 +1,33 @@
+﻿<!doctype html>
+<html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><title>Saku — Keuangan pribadi</title><link rel=stylesheet href=style.css>
+<header class="bg-white border-b"><nav class="shell flex items-center h-[72px] gap-5">
+<strong class="flex items-center gap-2 mr-auto font-extrabold text-2xl tracking-tight"><span class="bg-indigo-600 text-white p-2 rounded-xl -rotate-6"><i data-lucide=wallet></i></span>Saku</strong>
+<span class="hidden sm:flex items-center gap-2 text-sm text-slate-500"><i data-lucide=shield-check class=text-emerald-600></i>Data lokal di browser</span>
+<button class=outlineBtn onclick="exportMenu()"><i data-lucide=download></i>Ekspor</button></nav></header>
+<main>
+<section class="flex items-center justify-between gap-3 flex-wrap my-6">
+<h1 class="text-2xl md:text-[28px] font-extrabold tracking-tight">Ringkasan keuangan</h1>
+<div class="flex items-center bg-white rounded-xl border"><button aria-label="Bulan sebelumnya" onclick="shiftMonth(-1)"><i data-lucide=chevron-left></i></button><input aria-label=Bulan type=month id=month onchange="render()"><button aria-label="Bulan berikutnya" onclick="shiftMonth(1)"><i data-lucide=chevron-right></i></button></div></section>
+<div class="grid lg:grid-cols-[1.55fr_1fr] gap-5">
+<div class=min-w-0>
+<article class="rounded-3xl relative overflow-hidden text-white p-6 sm:px-8 sm:py-7">
+<svg aria-hidden=true class=waves viewBox="0 0 600 260" preserveAspectRatio=none fill=none stroke="white" stroke-width="1"><path d="M110 290 Q280 240 443 136 T640 -40"/><path d="M115 290 Q283 233 443 134 T640 -34"/><path d="M120 290 Q286 226 443 132 T640 -28"/><path d="M125 290 Q289 219 443 130 T640 -22"/><path d="M130 290 Q292 212 443 128 T640 -16"/><path d="M135 290 Q295 205 443 126 T640 -10"/><path d="M140 290 Q298 198 443 124 T640 -4"/><path d="M145 290 Q301 191 443 122 T640 2"/><path d="M150 290 Q304 184 443 120 T640 8"/><path d="M155 290 Q307 177 443 118 T640 14"/><path d="M160 290 Q310 170 443 116 T640 20"/><path d="M165 290 Q313 163 443 114 T640 26"/><path d="M170 290 Q316 156 443 112 T640 32"/><path d="M175 290 Q319 149 443 110 T640 38"/><path d="M180 290 Q322 142 443 108 T640 44"/><path d="M185 290 Q325 135 443 106 T640 50"/><path d="M190 290 Q328 128 443 104 T640 56"/><path d="M195 290 Q331 121 443 102 T640 62"/><path d="M200 290 Q334 114 443 100 T640 68"/><path d="M205 290 Q337 107 443 98 T640 74"/><path d="M210 290 Q340 100 443 96 T640 80"/><path d="M215 290 Q343 93 443 94 T640 86"/><path d="M220 290 Q346 86 443 92 T640 92"/><path d="M225 290 Q349 79 443 90 T640 98"/><path d="M230 290 Q352 72 443 88 T640 104"/><path d="M235 290 Q355 65 443 86 T640 110"/><path d="M240 290 Q358 58 443 84 T640 116"/><path d="M245 290 Q361 51 443 82 T640 122"/><path d="M250 290 Q364 44 443 80 T640 128"/><path d="M255 290 Q367 37 443 78 T640 134"/><path d="M260 290 Q370 30 443 76 T640 140"/><path d="M265 290 Q373 23 443 74 T640 146"/></svg>
+<div class=relative><div class="flex items-center gap-2 font-medium text-indigo-100"><i data-lucide=wallet></i>Arus kas bersih<button id=mask aria-label="Sembunyikan nominal" onclick="toggleMask()"><i data-lucide=eye></i></button></div>
+<h2 id=net class="text-3xl sm:text-[40px] leading-tight font-bold tracking-tight mt-1 mb-6"></h2>
+<div class="grid grid-cols-2 gap-3 border-t border-white/20 pt-5"><div><span class=metric><i data-lucide=arrow-down-left class=text-emerald-200></i>Pemasukan</span><b id=income></b></div><div class="pl-3 border-l border-white/20 sm:pl-7"><span class=metric><i data-lucide=arrow-up-right class=text-orange-200></i>Pengeluaran</span><b id=expense></b></div></div></div></article>
+<div class="actions grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-4">
+<button onclick="edit()"><i data-lucide=plus></i>Catat manual</button><button onclick="photo.dataset.direction='';photo.click()"><i data-lucide=scan-line></i>Pindai bukti</button><button onclick="photo.dataset.direction='in';photo.click()"><i data-lucide=arrow-down-to-line></i>Pindai masuk</button><button onclick="csv.click()"><i data-lucide=file-spreadsheet></i>Impor mutasi</button></div>
+<input hidden type=file id=photo accept="image/*"><input hidden type=file id=csv accept=".csv"><div hidden id=scanStatus class="mt-3 rounded-xl bg-indigo-50 px-3 py-2"><div class="flex items-center justify-between"><span id=statusText role=status></span><button onclick="stopScan()">Batal</button></div><progress id=scanBar class="w-full accent-indigo-600 h-2" max=1></progress></div>
+</div>
+<aside class="panel p-5 sm:p-6"><h3>Pengeluaran per grup</h3><div id=chart></div></aside></div>
+<aside class="panel mt-5 mb-12"><section class="flex flex-wrap gap-3 items-center p-5">
+<h3 class="mr-auto flex items-center gap-2">Transaksi <small class="bg-indigo-50 text-indigo-700 px-2 py-1 rounded-lg" id=count></small></h3>
+<div class="filters flex gap-2 flex-wrap"><div class="relative flex-auto"><i data-lucide=search class="absolute left-3 top-3 text-slate-400"></i><input type=search id=search aria-label="Cari transaksi" placeholder="Cari nama toko…" oninput="render()"></div><select id=groupFilter aria-label="Filter grup" onchange="render()"></select><select id=layout aria-label="Tampilan transaksi" onchange="render()"><option value="date">Urut tanggal</option><option value="group">Per grup</option></select></div></section>
+<div class="flex items-center flex-wrap gap-2 px-5 pb-3"><button id=scopeMonth class=outlineBtn onclick="setScope(false)"></button><button id=scopeAll class=outlineBtn onclick="setScope(true)"></button><span id=visibleCount class="text-xs text-slate-500"></span></div>
+<p id=saveNotice role=status class="px-5 pb-3 text-sm text-indigo-700 empty:hidden"></p>
+<div id=list></div></aside></main>
+<dialog id=modal aria-labelledby=title><section class="flex justify-between items-center sticky top-0 bg-white z-10 px-5 py-3 border-b"><h3 id=title></h3><button aria-label=Tutup onclick="modal.close()">×</button></section><div id=bodyArea></div></dialog>
+<script src="/node_modules/lucide/dist/umd/lucide.min.js"></script><script src="/node_modules/papaparse/papaparse.min.js"></script><script src="/node_modules/tesseract.js/dist/tesseract.min.js"></script><script src=app.js></script></html>
+
+
+

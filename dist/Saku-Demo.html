@@ -1548,6 +1548,8 @@ $('month').value=today.slice(0,7)
 openLedger()
 window.addEventListener('pageshow',e=>{if(e.persisted&&db)refresh()})
 document.addEventListener('visibilitychange',()=>{if(db&&!document.hidden)refresh()})
+
+;
 function cardSlip(raw){
  return /\b(?:card\s*type|appr\s*code|merchant copy)\b/i.test(raw)&&
  /\b(?:tid|mid|batch|trace|sale|debit|credit)\b/i.test(raw)
@@ -1620,6 +1622,8 @@ function classifyExisting(t){
  if(guess.name&&(!/[a-z]{3}/i.test(t.name)||t.name===t.raw.trim().split('\n')[0]))t.name=guess.name
  return t
 }
+
+;
 function groupList(items,row){
  if($('layout').value==='date')return items.map(row).join('')
  const groups=new Map()
@@ -1632,22 +1636,6 @@ function groupList(items,row){
  const out=total('Keluar'),inc=total('Masuk')
  return `<details class="group" open><summary>${esc(label)} (${entries.length})<small>${[out&&'Keluar '+money(out),inc&&'Masuk '+money(inc)].filter(Boolean).join(' · ')}</small></summary>${entries.map(row).join('')}</details>`
  }).join('')
-}
-function refresh(done){
- const r=db.transaction('transactions').objectStore('transactions').getAll()
- r.onerror=()=>alert('Daftar gagal dimuat. Coba muat ulang sebelum memasukkan transaksi lagi.')
- r.onsuccess=()=>{rows=r.result.map(classifyExisting).sort((a,b)=>b.date.localeCompare(a.date));if(done)done();else render()}
-}
-function save(items,remove=false,updating=false){
- const tx=writeLedger(items,remove,updating)
- tx.oncomplete=()=>{
- $('modal').close()
- const period=items[0].date.slice(0,7)
- const outside=!remove&&period!==$('month').value
- refresh(()=>setScope(allMonths||outside,remove?'Transaksi dihapus.':
- items.length+' transaksi tersimpan di '+monthName(period)+'.'+(outside?' Daftar menampilkan semua bulan. Ringkasan tetap untuk '+monthName($('month').value)+'.':'')))
- }
- tx.onabort=()=>alert('Gagal menyimpan. Periksa ruang penyimpanan browser.')
 }
 function shiftMonth(n){if(n>0)$('month').stepUp();else $('month').stepDown();setScope(false)}
 $('month').onchange=()=>setScope(false)
@@ -1706,6 +1694,24 @@ function render(){
  $('list').innerHTML=groupList(filtered,transactionRow)||`<div class=empty><i data-lucide=receipt-text></i><b>${scope.length?'Transaksi tidak ditemukan':(allMonths?'Belum ada transaksi':'Belum ada transaksi bulan ini')}</b><p>${scope.length?'Coba kata kunci lain.':'Catat uang tunai, unggah foto struk atau bukti transfer, atau impor CSV rekening.'}</p></div>`
  breakdown(all);lucide.createIcons()
 }
+
+;
+function refresh(done){
+ const r=db.transaction('transactions').objectStore('transactions').getAll()
+ r.onerror=()=>alert('Daftar gagal dimuat. Coba muat ulang sebelum memasukkan transaksi lagi.')
+ r.onsuccess=()=>{rows=r.result.map(classifyExisting).sort((a,b)=>b.date.localeCompare(a.date));if(done)done();else render()}
+}
+function save(items,remove=false,updating=false){
+ const tx=writeLedger(items,remove,updating)
+ tx.oncomplete=()=>{
+ $('modal').close()
+ const period=items[0].date.slice(0,7)
+ const outside=!remove&&period!==$('month').value
+ refresh(()=>setScope(allMonths||outside,remove?'Transaksi dihapus.':
+ items.length+' transaksi tersimpan di '+monthName(period)+'.'+(outside?' Daftar menampilkan semua bulan. Ringkasan tetap untuk '+monthName($('month').value)+'.':'')))
+ }
+ tx.onabort=()=>alert('Gagal menyimpan. Periksa ruang penyimpanan browser.')
+}
 function show(title,html){$('title').textContent=title;$('bodyArea').innerHTML=html;$('modal').showModal()}
 const duplicate=(a,b)=>a.id!==b.id&&a.date===b.date&&a.amount===b.amount&&a.type===b.type
 function formatRupiahInput(input){
@@ -1755,6 +1761,8 @@ function edit(t={},raw=''){
  save([x],false,!!t.id)
  }
 }
+
+;
 function parseDate(s){
  const months='jan feb mar apr mei jun jul agu sep okt nov des'.split(' ')
  s=s.replace(/\b(\d{1,2})\s+(jan|feb|mar|apr|mei|jun|jul|agu|sep|okt|nov|des)[a-z]*\s+(\d{4})\b/i,(_,d,m,y)=>d+'/'+(1+months.indexOf(m.toLowerCase()))+'/'+y)
@@ -1856,6 +1864,8 @@ function transferDetails(raw,incoming){
  (value?'Nominal bukti '+money(value)+'. ':'Nominal belum jelas. ')+(recipient?'Penerima '+recipient+'. ':'')+'Cocokkan dengan mutasi rekening sebelum menyimpan.'
  return {type,value,note,describe,qris}
 }
+
+;
 async function readSmallDate(ocr,input,first){
  if(!/tanggal\s*:/i.test(first)||!parseDate(first))return ''
  const img=await createImageBitmap(input)
@@ -1909,6 +1919,8 @@ async function refineReceipt(ocr,input,first){
  return second+'\n--- Foto utuh ---\n'+first
  }finally{img.close()}
 }
+
+;
 let scanJob
 function scanProgress({status,progress}){
  if(!scanJob)return
@@ -2019,6 +2031,8 @@ $('photo').onchange=async e=>{
  (card?(/\bdebit\b/i.test(raw)?'EDC debit. ':'EDC kartu. '):qr?qr+'. ':method?'':'Pilih metode pembayaran. ')+note
  $('entry').querySelector('p').textContent=failure||message+(learned?' Grup mengikuti riwayat toko ini.':'')+(conflict?' Dua pembacaan tanggal berbeda. Cocokkan tanggal dengan foto.':date?' Periksa tanggal dan keterangan.':' Tanggal belum terbaca. Isi tanggal transaksi.')
 }
+
+;
 $('csv').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return
  const parsed=Papa.parse(await file.text(),{skipEmptyLines:'greedy',delimitersToGuess:[',',';','\t']})
@@ -2049,17 +2063,6 @@ function backup(){
  const csv=Papa.unparse(rows.map(t=>({Tanggal:t.date,Keterangan:t.name,Debit:t.type==='Keluar'?t.amount:0,Kredit:t.type==='Masuk'?t.amount:0,Kategori:t.category,Metode:t.method})),{escapeFormulae:true})
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download='Saku-Demo-'+today+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
-
-
-
-
-
-
-
-
-
-
-
 
 ;
 const cordLabels={

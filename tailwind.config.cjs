@@ -1,2 +1,1 @@
-﻿module.exports={content:['./index.html','./saku.js','./excel.js','./build-demo.cjs']}
-
+module.exports={content:['./src/**/*.{html,js}','./scripts/build-demo.cjs']}

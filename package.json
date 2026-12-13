@@ -5,7 +5,7 @@
   "main": "server.cjs",
   "scripts": {
     "test": "node tests/database.cjs",
-    "build": "node build-ui.cjs",
+    "build": "node scripts/build-ui.cjs",
     "start": "node server.cjs"
   },
   "keywords": [],

@@ -21,10 +21,10 @@ const lang="self.fetch=async()=>new Response(Uint8Array.from(atob('${pack('@tess
 const blob=(a,b)=>URL.createObjectURL(new Blob([lang,decode(a),'\\n;',decode(b)],{type:'text/javascript'}))
 return Tesseract.createWorker('eng',1,{logger:scanProgress,workerBlobURL:false,cacheMethod:'none',workerPath:blob('${pack('tesseract.js-core/tesseract-core-lstm.wasm.js')}','${pack('tesseract.js/dist/worker.min.js')}')})}
 `
-const js=read('app.js').replace("open('saku',","open('saku-demo-v01',").replace(/await Tesseract.createWorker.*$/m,'await offlineOCR()').replace("a.download='Saku-","a.download='Saku-Demo-")
-let html=read('index.html').split('<script')[0].replace('<link rel=stylesheet href=style.css>',()=>'<style>'+read('style.css') +'</style>').replace('<main>','<main><div class=demo>Demo v0.1 · Data fiktif tersimpan terpisah. Gunakan bukti contoh saja.<button onclick="resetDemo()">Pulihkan contoh</button></div>').replace('Saku —','Saku Demo —')
+const js=read('dist/app.js').replace("open('saku',","open('saku-demo-v01',").replace(/await Tesseract.createWorker.*$/m,'await offlineOCR()').replace("a.download='Saku-","a.download='Saku-Demo-")
+let html=read('dist/index.html').split('<script')[0].replace('<link rel=stylesheet href=style.css>',()=>'<style>'+read('dist/style.css') +'</style>').replace('<main>','<main><div class=demo>Demo v0.1 · Data fiktif tersimpan terpisah. Gunakan bukti contoh saja.<button onclick="resetDemo()">Pulihkan contoh</button></div>').replace('Saku —','Saku Demo —')
 for(const p of ['lucide/dist/umd/lucide.min.js','papaparse/papaparse.min.js','tesseract.js/dist/tesseract.min.js'])html+=script(read(lib(p)))
-fs.writeFileSync('Saku-Demo.html',html+script(init+js+ocr)+'</html>')
+fs.writeFileSync('dist/Saku-Demo.html',html+script(init+js+ocr)+'</html>')
 
 
 

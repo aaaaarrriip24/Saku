@@ -40,4 +40,4 @@ if __name__=='__main__':
   if count>=2 and count/sum(hist.values())>=.9 and label.startswith('total.') and len(key)>=2:
    model[key]=[label[6:],count]
  print(model)
- Path('cord-labels.json').write_text(json.dumps(model,indent=2))
+ Path('src/ocr/cord-labels.json').write_text(json.dumps(model,indent=2))

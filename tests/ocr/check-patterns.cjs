@@ -3,7 +3,7 @@
  const b=await chromium.launch({channel:'msedge'})
  try{
  const p=await b.newPage()
- await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('Saku-Demo.html')).href)
+ await p.goto(process.argv[2]||require('url').pathToFileURL(require('path').resolve('dist/Saku-Demo.html')).href)
  const expected=[
  ['Spesial Belut Surabaya H. Poer','Makan','','',''],
  ['Indomaret Kedamean','Minimarket','49.900','2026-11-29','Non Tunai'],

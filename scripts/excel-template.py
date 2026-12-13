@@ -1,5 +1,5 @@
 ﻿import xlsxwriter as x
-w=x.Workbook('report-template.xlsx',{'constant_memory':True})
+w=x.Workbook('src/reports/report-template.xlsx',{'constant_memory':True})
 navy='#232452'
 green='#047857'
 rose='#BE365C'

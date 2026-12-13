@@ -2,7 +2,7 @@
 ;(async()=>{
  const b=await chromium.launch({channel:'msedge'})
  try{
- for(const url of ['http://192.168.1.6:4173/',require('url').pathToFileURL(require('path').resolve('Saku-Demo.html')).href]){
+ for(const url of ['http://192.168.1.6:4173/',require('url').pathToFileURL(require('path').resolve('dist/Saku-Demo.html')).href]){
  const p=await b.newPage()
  const errors=[]
  p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,90))})
