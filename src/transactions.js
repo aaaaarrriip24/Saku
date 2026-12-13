@@ -40,19 +40,23 @@ function formatRupiahInput(input){
 }
 function edit(t={},raw=''){
  const m=$('month').value
- show(t.id?'Edit transaksi':t.photo?'Periksa bukti':'Catat transaksi',`<form id=entry>
+ show(t.id?'Edit transaksi':t.photo?'Periksa bukti':t.sourceText?'Periksa draf':'Catat transaksi',`<form id=entry>
  ${t.photo?'<div class=proof><p>Periksa nominal, tanggal dan arah transaksi. Foto disimpan bersama catatan.</p><img id=preview><details><summary>Teks hasil pindai</summary>'+esc(raw||t.raw||'Tidak terbaca')+'</details></div>':''}
+ ${t.sourceText?'<p class="break-words">'+esc(t.sourceText)+'</p>':''}
  <label>Jenis<select required name=type><option>Keluar</option><option>Masuk</option><option disabled value="">Pilih arah transaksi</option></select></label>
  <label>Nominal (Rp)<input required name=amount type=text inputmode=numeric autocomplete=off placeholder="50.000"></label>
  <label>Keterangan / nama toko<input required name=name maxlength=150 placeholder="Contoh: Makan siang"></label>
  <label>Tanggal<input required type=date name=date></label>
  <label>Metode<select required name=method><option>Tunai</option><option>Non Tunai</option><option>QRIS</option><option hidden disabled value="">Pilih metode</option></select></label>
  <label>Grup (kategori)<input name=category list=cats placeholder=Lainnya></label><datalist id=cats>${[...new Set(['Kecantikan','Apotek','Minimarket','SPBU','Kafe','Makan','Transportasi','Belanja','Tagihan','Gaji','Hiburan','Kesehatan',...rows.map(t=>t.category)])].map(x=>'<option>'+x+'</option>').join('')}</datalist>
+ ${t.photo||t.sourceText||t.items?'<label>Rincian barang (opsional)<input name=items maxlength=500 placeholder="Contoh: kopi, roti"></label>':''}
+ ${!t.id&&(t.photo||t.sourceText)?'<div class="assist grid gap-2"><small class="text-slate-600" role=status></small><button type=button class=outlineBtn hidden>Periksa dengan Gemini</button><div class="suggestions grid gap-2"></div></div>':''}
  <button class=primary>Simpan transaksi</button>${t.id?'<button type=button class=red id=del>Hapus transaksi</button>':''}</form>`)
  const f=$('entry')
  if(t.photo){const u=URL.createObjectURL(t.photo);$('preview').src=u;$('modal').addEventListener('close',()=>URL.revokeObjectURL(u),{once:true})}
  for(const [k,v] of Object.entries({date:m===today.slice(0,7)?today:m+'-01',...t}))if(f.elements.namedItem(k))f.elements.namedItem(k).value=v
  formatRupiahInput(f.elements.amount)
+ prepareReview(f,t)
  if(t.id)$('del').onclick=()=>{if(confirm('Hapus transaksi ini?'))save([t],true)}
  f.onsubmit=e=>{
  e.preventDefault()

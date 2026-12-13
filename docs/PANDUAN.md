@@ -44,3 +44,18 @@ Untuk uji foto, jalankan node scripts/ocr/cord-images.cjs saat server LAN aktif 
 IndexedDB versi 2 menggunakan transactions untuk catatan rupiah dan receipts untuk foto serta teks OCR dengan ID transaksi yang sama. Penyimpanan dan penghapusan kedua bagian berlangsung dalam satu transaksi database. Foto dimuat ketika membuka detail. Pembaruan versi 1 berjalan otomatis pada alamat dan profil browser yang sama. Tutup tab lama jika pembaruan tertahan. Jangan hapus data situs. Ekspor Excel dan CSV tidak menyertakan foto.
 
 Kode penyimpanan ada di database/browser.js. Jalankan npm run build sesudah mengubah sumber. Jalankan npm test dengan server lokal aktif dan Node 22.13 atau lebih baru untuk menguji migrasi di profil Edge sementara. database/schema.sql adalah rancangan SQLite untuk pengembangan selanjutnya. Sinkronisasi antarperangkat belum aktif.
+
+## Draf dari teks dan foto
+
+Gunakan **Catat dengan kalimat** untuk satu transaksi. Contoh “Tadi beli kopi 25rb dan roti 15rb di Indomaret pakai QRIS” menghasilkan satu draf Rp40.000. Periksa jumlah, tanggal, kategori, dan metode. Tanpa tanggal, catatan teks memakai hari ini. Coba “Terima gaji 5,5 juta via transfer kemarin” untuk pemasukan. Kalimat rumit dapat membuat nominal kosong atau salah. Rincian barang bisa diedit dan dicari. Teks asli ikut tersimpan di browser setelah konfirmasi.
+
+**Pindai bukti** dan **Pindai masuk** tetap menjalankan OCR lokal. Dalam formulir draf, tombol **Periksa dengan Gemini** tersedia jika server dikonfigurasi. Setiap permintaan perlu persetujuan. Hanya satu foto atau teks yang dikirim melalui server ke Google. Pilih saran per kolom lalu simpan sendiri. Tidak ada penyimpanan otomatis. Demo HTML offline hanya memakai fitur lokal.
+
+### Aktivasi Gemini opsional
+
+1. Simpan GEMINI_API_KEY di variabel lingkungan proses server atau berkas .env di samping server.cjs. Jangan memasukkan kunci ke kode frontend, Git, atau percakapan. Model bawaan gemini-3.1-flash-lite dapat diganti lewat GEMINI_MODEL.
+2. Untuk akses LAN, isi juga SAKU_LAN_TOKEN dengan token acak minimal 16 karakter, berbeda dari kunci API. LAN saat ini menggunakan HTTP tanpa enkripsi. Utamakan akses lokal di laptop untuk informasi sensitif. Biarkan token kosong agar AI mati di LAN.
+3. Mulai ulang proses server setelah mengganti konfigurasi. Buka aplikasi lewat http://127.0.0.1:4173 dan periksa draf. Jika layanan gagal, lanjutkan dengan mengedit draf lokal. Periksa biaya dan ketentuan layanan sebelum mengirim data ke Google.
+4. Jalankan node tests/draft.cjs untuk pengujian dengan respons simulasi. Pengujian ini tidak menggunakan API berbayar.
+
+Kode lokal ada di src/quick-entry.js dan src/ai-review.js. Koneksi penyedia AI berada di scripts/gemini.cjs. Acuan API tersedia di [Google GenerateContent](https://ai.google.dev/api/generate-content).

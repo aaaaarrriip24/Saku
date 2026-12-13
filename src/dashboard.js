@@ -62,7 +62,7 @@ function render(){
  const categories=[...new Set(scope.map(t=>t.category))].sort()
  $('groupFilter').innerHTML='<option value="">Semua grup</option>'+categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('')
  if(categories.includes(selected))$('groupFilter').value=selected
- const filtered=scope.filter(t=>(!$('groupFilter').value||t.category===$('groupFilter').value)&&[t.name,t.category,t.method,t.type,t.date].join(' ').toLowerCase().includes($('search').value.toLowerCase()))
+ const filtered=scope.filter(t=>(!$('groupFilter').value||t.category===$('groupFilter').value)&&[t.name,t.category,t.method,t.type,t.date,t.items].join(' ').toLowerCase().includes($('search').value.toLowerCase()))
  $('visibleCount').textContent=filtered.length+' dari '+rows.length+' transaksi di browser ini'
  $('count').textContent=filtered.length
  $('list').innerHTML=groupList(filtered,transactionRow)||`<div class=empty><i data-lucide=receipt-text></i><b>${scope.length?'Transaksi tidak ditemukan':(allMonths?'Belum ada transaksi':'Belum ada transaksi bulan ini')}</b><p>${scope.length?'Coba kata kunci lain.':'Catat uang tunai, unggah foto struk atau bukti transfer, atau impor CSV rekening.'}</p></div>`

@@ -35,6 +35,7 @@ async function scanCopy(file){
 }
 function busy(active){
  $('photo').disabled=active
+ $('quick').disabled=active
  document.querySelectorAll('.actions button,.row').forEach(b=>b.disabled=active)
  $('scanStatus').hidden=!active
  if(!active){$('statusText').textContent='';$('scanBar').removeAttribute('value')}

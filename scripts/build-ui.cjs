@@ -10,6 +10,8 @@ fs.writeFileSync('dist/app.js',[source('database/browser.js'),...[
   "src/ocr/merchant.js",
   "src/dashboard.js",
   "src/transactions.js",
+  "src/quick-entry.js",
+  "src/ai-review.js",
   "src/ocr/parser.js",
   "src/ocr/preprocess.js",
   "src/ocr/scanner.js",
